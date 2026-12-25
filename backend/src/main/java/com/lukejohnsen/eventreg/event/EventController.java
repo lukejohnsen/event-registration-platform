@@ -1,5 +1,6 @@
 package com.lukejohnsen.eventreg.event;
 
+import jakarta.validation.Valid;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
@@ -27,7 +28,7 @@ public class EventController {
     }
 
     @PostMapping
-    public ResponseEntity<EventResponse> create(@RequestBody CreateEventRequest request) {
+    public ResponseEntity<EventResponse> create(@Valid @RequestBody CreateEventRequest request) {
         EventResponse createdEvent = eventService.create(request);
         URI location = URI.create("/api/events/" + createdEvent.id());
         return ResponseEntity.created(location).body(createdEvent);

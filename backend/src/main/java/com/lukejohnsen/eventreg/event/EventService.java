@@ -33,7 +33,7 @@ public class EventService {
     public EventResponse get(Long id) {
         return eventRepository.findById(id)
                 .map(this::toResponse)
-                .orElseThrow();
+                .orElseThrow(()  -> new EventNotFoundException(id));
     }
 
     @Transactional

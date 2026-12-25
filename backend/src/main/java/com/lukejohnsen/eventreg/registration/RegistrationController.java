@@ -1,5 +1,6 @@
 package com.lukejohnsen.eventreg.registration;
 
+import jakarta.validation.Valid;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
@@ -14,7 +15,7 @@ public class RegistrationController {
     }
 
     @PostMapping
-    public ResponseEntity<RegistrationResponse> register(@PathVariable Long eventId, @RequestBody RegistrationRequest registrationRequest) {
+    public ResponseEntity<RegistrationResponse> register(@PathVariable Long eventId, @Valid @RequestBody RegistrationRequest registrationRequest) {
         RegistrationResponse registrationResponse = registrationService.register(eventId, registrationRequest);
         return ResponseEntity.status(HttpStatus.CREATED).body(registrationResponse);
     }
