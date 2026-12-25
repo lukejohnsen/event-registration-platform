@@ -32,7 +32,7 @@ public class RegistrationService {
 
     @Transactional
     public RegistrationResponse register(Long eventId, RegistrationRequest registrationRequest) {
-        Event event = eventRepository.findById(eventId)
+        Event event = eventRepository.findByIdForUpdate(eventId)
                 .orElseThrow(() -> new EventNotFoundException(eventId));
 
         if (!event.getStartsAt().isAfter(Instant.now(clock))) {
